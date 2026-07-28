@@ -1,0 +1,255 @@
+#pragma once
+#pragma warning (disable :4996)
+#include<iostream>
+#include<ctime>
+#include<string>
+#include<iomanip>
+struct sDate
+{
+	short year = 0,
+		month = 0,
+		Day = 0;
+};
+
+namespace coreTime
+{
+	bool CheckIsLeapYear(short Year)
+	{
+		return Year % 400 == 0 || (Year % 4 == 0 && Year % 100 != 0);
+	}
+
+	short CastMonthToDay(short Year, short month)
+	{
+		if (month < 1 || month>12)
+			return 0;
+		short M[12] = { 31,28,31,30,31,30,31,31,30,31,30,31 };
+		return (coreTime::CheckIsLeapYear(Year) && month == 2) ? 29 : M[month - 1];
+	}
+
+	bool CheckIsLastDayInMonth(sDate Date)
+	{
+		return Date.Day == coreTime::CastMonthToDay(Date.year, Date.month);
+	}
+}
+namespace imt
+{
+	sDate IncreaseDateByOneDay(sDate Date)
+	{
+
+		if (coreTime::CheckIsLastDayInMonth(Date))
+		{
+			Date.Day = 1;
+			if (Date.month == 12)
+			{
+				Date.month = 1;
+				Date.year++;
+			}
+			else
+				Date.month++;
+		}
+		else
+			Date.Day++;
+		return Date;
+	}
+}
+namespace chmt
+{
+
+	bool CheckIsDate1LessDate2(sDate Date1, sDate Date2)
+	{
+		return (Date1.year != Date2.year) ? (Date1.year < Date2.year) : (Date1.month != Date2.month) ? (Date1.month < Date2.month) : (Date1.Day < Date2.Day);
+	}
+	bool CheckIsDate1EqualsDate2(sDate Date1, sDate Date2)
+	{
+		return (Date1.year == Date2.year
+			&& Date1.month == Date2.month
+			&& Date1.Day == Date2.Day);
+	}
+
+	bool CheckIsLastMonthInYear(short month)
+	{
+		return month == 12;
+	}
+
+}
+namespace camt {
+	short CastYearToDay(short year)
+	{
+		return (coreTime::CheckIsLeapYear(year)) ? 366 : 365;
+	}
+	int CastYearToHour(short year)
+	{
+		return CastYearToDay(year) * 24;
+	}
+	int CastYearToMinute(short year)
+	{
+		return CastYearToHour(year) * 60;
+	}
+	int CastYearToSeconds(short year)
+	{
+		return CastYearToMinute(year) * 60;
+	}
+
+	int CastMonthToHours(short year, short month)
+	{
+		return coreTime::CastMonthToDay(year, month) * 24;
+	}
+	int CastMonthToMinute(short year, short month)
+	{
+		return CastMonthToHours(year, month) * 60;
+	}
+	int CastMonthToSecond(short year, short month)
+	{
+		return CastMonthToMinute(year, month) * 60;
+	}
+}
+
+
+namespace pmt
+{
+
+	void SwapBetweenDate(sDate& Date1, sDate& Date2)
+	{
+		sDate temp = Date1;
+		Date1 = Date2;
+		Date2 = temp;
+	}
+	short TotalDayFromBeginningYear(sDate Date)
+	{
+		short sum = 0;
+		for (short m = 1;m < Date.month;m++)
+			sum += coreTime::CastMonthToDay(Date.year, m);
+		return sum += Date.Day;
+	}
+	sDate GetdateFromOrderInYear(short ManyDay, short year)
+	{
+
+		sDate Date;
+		Date.year = year;
+		Date.month = 1;
+		Date.Day = 1;
+		short sizeMonth = 0;
+		while ((sizeMonth = coreTime::CastMonthToDay(Date.year, Date.month)) < ManyDay)
+		{
+			Date.month++;
+			if (Date.month > 12)
+			{
+				Date.month = 1;
+				Date.year++;
+
+			}
+			ManyDay -= sizeMonth;
+		}
+		Date.Day = ManyDay;
+		return Date;
+	}
+	sDate AddDaysToDate(sDate Date, short ManyDays)
+	{
+		ManyDays += TotalDayFromBeginningYear(Date);
+		Date.month = 1;
+		Date.Day = 1;
+		short sizemonth = 0;
+		while ((sizemonth = coreTime::CastMonthToDay(Date.year, Date.month)) < ManyDays)
+		{
+			Date.month++;
+			if (Date.month > 12)
+			{
+				Date.month = 1;
+				Date.year++;
+			}
+			ManyDays -= sizemonth;
+		}
+		Date.Day = ManyDays;
+		return Date;
+	}
+	short GetOrderDay(sDate time)
+	{
+		short a = (14 - time.month) / 12;
+		short y = time.year - a;
+		short m = time.month + (12 * a) - 2;
+		return (time.Day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12)) % 7;
+	}
+
+	short GetOrderDay(short Day, short Month, short Year)
+	{
+		short a = (14 - Month) / 12;
+		short y = Year - a;
+		short m = Month + (12 * a) - 2;
+		return (Day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12)) % 7;
+	}
+	int GetDiffrenceBetweenDate(sDate Date1, sDate Date2, bool FlagLastDay = false)
+	{
+		int count = 0;
+		short FlagSwap = 1;
+		if (!chmt::CheckIsDate1LessDate2(Date1, Date2))
+		{
+			SwapBetweenDate(Date1, Date2);
+			FlagSwap = -1;
+		}
+		while (chmt::CheckIsDate1LessDate2(Date1, Date2))
+		{
+			Date1 = imt::IncreaseDateByOneDay(Date1);
+			count++;
+		}
+		return  ((FlagLastDay) ? ++count : count) * FlagSwap;
+	}
+	sDate GetNowDate()
+	{
+		sDate Date;
+		time_t p = time(0);
+		tm* stTime = localtime(&p);
+		Date.year = stTime->tm_year + 1900;
+		Date.month = stTime->tm_mon + 1;
+		Date.Day = stTime->tm_mday;
+		return Date;
+	}
+	int GetBirthdayIndays(sDate Date)
+	{
+		sDate NowDate = GetNowDate();
+		return GetDiffrenceBetweenDate(Date, NowDate);
+	}
+	std::string GetShortNameDay(short order)
+	{
+		std::string Days[] = { "San","Mon","Tue","Wen","Thu","Fri","Sat" };
+		return Days[order];
+	}
+	std::string GetShortNameMonth(short month)
+	{
+		std::string Months[] = { "jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec" };
+		return Months[month - 1];
+	}
+	void PrintCalendarMonth(short Month, short Year)
+	{
+		std::cout << "\n_________________________" << GetShortNameMonth(Month) << "_________________________\n";
+		std::cout << "     Sun    Mon   Tue    Wen    Thu    Fri    Sat\n";
+		int x = 0;
+		short StartDay = GetOrderDay(1, Month, Year);
+		for (;x < StartDay;x++)
+			std::cout << "       ";
+		short ManyDaysInMonth = coreTime::CastMonthToDay(Year, Month);
+		for (short y = 1;y <= ManyDaysInMonth;y++)
+		{
+			printf("%7d", y);
+			x++;
+			if (x == 7)
+			{
+				x = 0;
+				std::cout << "\n";
+			}
+		}
+		std::cout << "\n_____________________________________________________\n";
+	}
+	void PrintCalendarYear(short Year)
+	{
+		std::cout << "\n_____________________________________________________\n";
+		printf("____________________________%d______________________", Year);
+		std::cout << "\n_____________________________________________________\n";
+		for (short x = 1;x < 12;x++)
+		{
+			PrintCalendarMonth(x, Year);
+			std::cout << std::endl;
+		}
+
+
+	}
+}

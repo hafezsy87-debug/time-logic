@@ -67,3 +67,24 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+x64/
+Debug/
+Release/
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.ilk
+*.pdb
+
+
+
+
