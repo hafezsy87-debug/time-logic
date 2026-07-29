@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Time logic/Time logic.vcxproj" />
+  <Project Path="Time logic/Time logic.vcxproj" Id="f21cb469-40cf-434b-98fc-28c0bea28194" />
 </Solution>

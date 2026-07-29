@@ -51,6 +51,67 @@ namespace imt
 			Date.Day++;
 		return Date;
 	}
+	sDate IncreaseDateByXDays(sDate Date,unsigned short X)
+	{
+		for (short Y = 1;Y <= X;Y++)
+			Date = IncreaseDateByOneDay(Date);
+		return Date;
+	}
+	sDate IncreaseDateByOneWeek(sDate Date)
+	{
+		return IncreaseDateByXDays(Date, 7);
+	}
+	sDate IncreaseDateByXWeek(sDate Date,unsigned short X)
+	{
+		for (short Y = 1;Y <= X;Y++)
+			Date = IncreaseDateByOneWeek(Date);
+		return Date;
+	}
+	sDate IncreaseDateByOneMonth(sDate Date)
+	{
+		if (Date.month == 12)
+		{
+			Date.month = 1;
+			Date.year++;
+		}
+		else
+			Date.month++;
+		return Date;
+	}
+	sDate IncreaseDateByXMonth(sDate Date,unsigned short X)
+	{
+		for (short Y = 1;Y <= X;Y++)
+			Date = IncreaseDateByOneMonth(Date);
+		return Date;
+	}
+	sDate IncreaseDateByOneYear(sDate Date)
+	{
+		Date.year++;
+		return Date;
+	}
+	sDate IncreaseDateByXYear(sDate Date,unsigned short X)
+	{
+		Date.year += X;
+		return Date;
+	}
+	sDate IncreaseDateByOneDecade(sDate Date)
+	{
+	return 	 IncreaseDateByXYear(Date, 10);
+
+	}
+	sDate IncreaseDateByXDecade(sDate Date,unsigned short X)
+	{
+		return IncreaseDateByXYear(Date, X * 10);
+	}
+	sDate IncreaseDateByOneCentury(sDate Date)
+	{
+		return  IncreaseDateByXYear(Date, 100);
+	}
+	sDate IncreaseDateByOneMillennium(sDate Date)
+	{
+		return  IncreaseDateByXYear(Date, 1000);
+	}
+
 }
 namespace chmt
 {
@@ -252,4 +313,5 @@ namespace pmt
 
 
 	}
+
 }
