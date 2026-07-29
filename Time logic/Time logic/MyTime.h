@@ -76,6 +76,10 @@ namespace imt
 		}
 		else
 			Date.month++;
+
+		short sizeMonth = coreTime::CastMonthToDay(Date.year, Date.month);
+		if (Date.Day > sizeMonth)
+			Date.Day = sizeMonth;
 		return Date;
 	}
 	sDate IncreaseDateByXMonth(sDate Date,unsigned short X)
@@ -112,6 +116,89 @@ namespace imt
 		return  IncreaseDateByXYear(Date, 1000);
 	}
 
+}
+namespace dmt
+{
+	sDate DecreaseDateByOneDay(sDate Date)
+	{
+		if (Date.Day == 1)
+		{
+			if (Date.month == 1)
+			{
+				Date.year--;
+				Date.month = 12;
+				Date.Day = 31;
+			}
+			else
+			{
+				Date.month--;
+				Date.Day = coreTime::CastMonthToDay(Date.year, Date.month);
+			}
+		}
+		else
+			Date.Day--;
+		return Date;
+	}
+	sDate DecreaseDateByXDay(sDate Date, unsigned short X)
+	{
+		for (unsigned short T = 1;T <= X;T++)
+			Date = DecreaseDateByOneDay(Date);
+		return Date;
+	}
+	sDate DecreaseDateByOneWeek(sDate Date)
+	{
+		return DecreaseDateByXDay(Date, 7);
+	}
+	sDate DecreaseDateByXWeek(sDate Date, unsigned short X)
+	{
+		return DecreaseDateByXDay(Date, X * 7);
+	}
+	sDate DecreaseDateByOneMonth(sDate Date)
+	{
+		if (Date.month == 1)
+		{
+			Date.year--;
+			Date.month = 12;
+		}
+		else
+			Date.month--;
+		short SizeMonth = coreTime::CastMonthToDay(Date.year, Date.month);
+		if (Date.Day > SizeMonth)
+			Date.Day = SizeMonth;
+		return Date;
+	}
+	sDate DecreaseDateByXMonth(sDate Date, unsigned short X)
+	{
+		for (unsigned short T = 1;T <= X;T++)
+			Date = DecreaseDateByOneMonth(Date);
+		return Date;
+	}
+	sDate DecreaseDateByOneYear(sDate Date)
+	{
+		Date.year--;
+		return Date;
+	}
+	sDate DecreaseDateByXYear(sDate Date,unsigned short X)
+	{
+		Date.year -= X;
+		return Date;
+	}
+	sDate DecreaseDateByDecade(sDate Date)
+	{
+		return DecreaseDateByXYear(Date, 10);
+	}
+	sDate DecreaseDateByXDecade(sDate Date,unsigned short X)
+	{
+		return DecreaseDateByXYear(Date, X * 10);
+	}
+	sDate DecreaseDateByOneCentury(sDate Date)
+	{
+		return DecreaseDateByXYear(Date, 100);
+	}
+	sDate DecreaseDateByMillennium(sDate Date)
+	{
+		return DecreaseDateByXYear(Date, 1000);
+	}
 }
 namespace chmt
 {

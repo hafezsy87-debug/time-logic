@@ -58,5 +58,53 @@ int main()
 	printf("\nAdding One Century : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
 	Date1 = imt::IncreaseDateByOneMillennium(Date1);
 	printf("\nAdding One Millennium : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+	Date1 = dmt::DecreaseDateByMillennium(Date1);
+	printf("\nSubtracting One Millennium : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+	Date1 = dmt::DecreaseDateByOneCentury(Date1);
+	printf("\nSubtracting One Century : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+	Date1 = dmt::DecreaseDateByXDecade(Date1, 20);
+	printf("\nSubtracting 20 Decades : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+	Date1 = dmt::DecreaseDateByDecade(Date1);
+	printf("\nSubtracting One Decade : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+	Date1 = dmt::DecreaseDateByXYear(Date1, 20);
+	printf("\nSubtracting 20 Years : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+	Date1 = dmt::DecreaseDateByOneYear(Date1);
+	printf("\nSubtracting One Year : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+	Date1 = dmt::DecreaseDateByXMonth(Date1, 5);
+	printf("\nSubtracting 5 Months : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+
+	Date1 = dmt::DecreaseDateByOneMonth(Date1);
+	printf("\nSubtracting One Month : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+
+	Date1 = dmt::DecreaseDateByXWeek(Date1, 10);
+	printf("\nSubtracting 10 Weeks : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+
+	Date1 = dmt::DecreaseDateByOneWeek(Date1);
+	printf("\nSubtracting One Week : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+	Date1 = dmt::DecreaseDateByXDay(Date1, 10);
+	printf("\nSubtracting 10 Days : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+
+	Date1 = dmt::DecreaseDateByOneDay(Date1);
+	printf("\nSubtracting One Day : %d/%d/%d\n", Date1.Day, Date1.month, Date1.year);
+	
+
+	
+	
+	
+	
+	
+
+
+	
+	
 
 }
