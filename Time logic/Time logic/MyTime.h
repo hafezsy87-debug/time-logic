@@ -30,6 +30,17 @@ namespace coreTime
 	{
 		return Date.Day == coreTime::CastMonthToDay(Date.year, Date.month);
 	}
+	char GetOrderDay(short Day, short Month, short Year)
+	{
+		short a = (14 - Month) / 12;
+		short y = Year - a;
+		short m = Month + (12 * a) - 2;
+		return (Day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12)) % 7;
+	}
+	char GetOrderDay(sDate Date)
+	{
+		return GetOrderDay(Date.Day, Date.month, Date.year);
+	}
 }
 namespace imt
 {
@@ -213,12 +224,23 @@ namespace chmt
 			&& Date1.month == Date2.month
 			&& Date1.Day == Date2.Day);
 	}
-
 	bool CheckIsLastMonthInYear(short month)
 	{
 		return month == 12;
 	}
-
+	bool CheckIsEndWeek(sDate Date,char EndDay=6)
+	{
+		return coreTime::GetOrderDay(Date) == EndDay;
+	}
+	bool CheckIsWeekEnd(sDate Date, char WE1 = 5, char WE2 = 6)
+	{
+		char OrderDay = coreTime::GetOrderDay(Date);
+		return (OrderDay == WE1 || OrderDay == WE2);
+	}
+	bool CheckIsBusinessDay(sDate Date, char WE1 = 5, char WE2 = 6)
+	{
+		return !CheckIsWeekEnd(Date, WE1, WE2);
+	}
 }
 namespace camt {
 	short CastYearToDay(short year)
@@ -251,8 +273,6 @@ namespace camt {
 		return CastMonthToMinute(year, month) * 60;
 	}
 }
-
-
 namespace pmt
 {
 
@@ -318,13 +338,6 @@ namespace pmt
 		return (time.Day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12)) % 7;
 	}
 
-	short GetOrderDay(short Day, short Month, short Year)
-	{
-		short a = (14 - Month) / 12;
-		short y = Year - a;
-		short m = Month + (12 * a) - 2;
-		return (Day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12)) % 7;
-	}
 	int GetDiffrenceBetweenDate(sDate Date1, sDate Date2, bool FlagLastDay = false)
 	{
 		int count = 0;
@@ -371,7 +384,7 @@ namespace pmt
 		std::cout << "\n_________________________" << GetShortNameMonth(Month) << "_________________________\n";
 		std::cout << "     Sun    Mon   Tue    Wen    Thu    Fri    Sat\n";
 		int x = 0;
-		short StartDay = GetOrderDay(1, Month, Year);
+		short StartDay =coreTime:: GetOrderDay(1, Month, Year);
 		for (;x < StartDay;x++)
 			std::cout << "       ";
 		short ManyDaysInMonth = coreTime::CastMonthToDay(Year, Month);
@@ -399,6 +412,24 @@ namespace pmt
 		}
 
 
+	}
+	char DayUntilEndOfWeek(sDate Date,char EndOfWeekNumber=6)
+	{
+		char OrderDay = coreTime::GetOrderDay(Date);
+             
+		return (EndOfWeekNumber - OrderDay + 7) % 7;
+	}
+	char DayUntilEndOfMonth(sDate Date)
+	{
+		return  (coreTime::CastMonthToDay(Date.year,Date.month)-Date.Day)+1;
+	}
+	short DayUntilEndOfYear(sDate Date)
+	{
+		sDate Date2;
+		Date2.year = Date.year;
+		Date2.month = 12;
+		Date2.Day = 31;
+		return GetDiffrenceBetweenDate(Date, Date2);
 	}
 
 }
