@@ -31,23 +31,13 @@ sDate ReadDate()
 }
 int main()
 {
-	std::cout << "\nPlease Enter A Date ";
-	sDate Date = ReadDate();
-	if (chmt::CheckIsEndWeek(Date))
-		std::cout << "\nThis Date Is End Week\n";
-	else
-		std::cout << "\nThis Date Is Not End Week\n";
-	if (chmt::CheckIsWeekEnd(Date))
-		std::cout << "\nThis Date Is Week End\n";
-	else
-		std::cout << "\nThis Date Is Not Week End\n";
-    if(chmt::CheckIsBusinessDay(Date))
-		std::cout << "\nThis Date Is Business Day\n";
-    else
-		std::cout << "\nThis Date Is Not Business Day\n";
-	printf("\nDays Until End Week : %d\n",pmt::DayUntilEndOfWeek(Date));
-	printf("\nDays Until End Month : %d\n", pmt::DayUntilEndOfMonth(Date));
-	printf("\nDays Until End Year : %d\n", pmt::DayUntilEndOfYear(Date));
-
+	sPeriod Peroid;
+	std::cout << "\nPlease Enter The Start Vacation Date : ";
+	Peroid.Date1 = ReadDate();
+	std::cout << "\nPlease Enter Many Days Of Vacation : ";
+	short ManyDays = 0;
+	std::cin >> ManyDays;
+	Peroid.Date2 = pmt::VacationReturnDate(ManyDays, Peroid.Date1);
+	printf("\nThe Return Date Is : %d/%d/%d", Peroid.Date2.Day, Peroid.Date2.month, Peroid.Date2.year);
 
 }

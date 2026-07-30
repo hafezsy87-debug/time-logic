@@ -10,7 +10,11 @@ struct sDate
 		month = 0,
 		Day = 0;
 };
-
+struct sPeriod
+{
+	sDate Date1,
+		Date2;
+};
 namespace coreTime
 {
 	bool CheckIsLeapYear(short Year)
@@ -417,7 +421,7 @@ namespace pmt
 	{
 		char OrderDay = coreTime::GetOrderDay(Date);
              
-		return (EndOfWeekNumber - OrderDay + 7) % 7;
+		return (EndOfWeekNumber - OrderDay + 7) % 7;//modular arithmetic;
 	}
 	char DayUntilEndOfMonth(sDate Date)
 	{
@@ -429,7 +433,38 @@ namespace pmt
 		Date2.year = Date.year;
 		Date2.month = 12;
 		Date2.Day = 31;
-		return GetDiffrenceBetweenDate(Date, Date2);
+		return GetDiffrenceBetweenDate(Date, Date2,true);
 	}
+	short CountVacation(sPeriod Peroid)
+	{
+		short count = 0;
+		while (chmt::CheckIsDate1LessDate2(Peroid.Date1, Peroid.Date2))
+		{
+			if (chmt::CheckIsBusinessDay(Peroid.Date1))
+			{
+				count++;
+			}
+			Peroid.Date1 = imt::IncreaseDateByOneDay(Peroid.Date1);
+		}
+		return count;
+	}
+	sDate VacationReturnDate(short DayVacation, sDate Date)
+	{
+		short IsWeekEnd = 0;
+		while (chmt::CheckIsWeekEnd(Date))
+			Date = imt::IncreaseDateByOneDay(Date);
+		for (short count = 1;count <= DayVacation + IsWeekEnd;count++)
+		{
+			if (chmt::CheckIsWeekEnd(Date))
+				IsWeekEnd++;
+			Date = imt::IncreaseDateByOneDay(Date);
+		}
+
+		while (chmt::CheckIsWeekEnd(Date))
+			Date = imt::IncreaseDateByOneDay(Date); 
+		return Date;
+	}
+     
+	
 
 }
