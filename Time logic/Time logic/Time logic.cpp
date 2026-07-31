@@ -31,13 +31,19 @@ sDate ReadDate()
 }
 int main()
 {
-	sPeriod Peroid;
-	std::cout << "\nPlease Enter The Start Vacation Date : ";
-	Peroid.Date1 = ReadDate();
-	std::cout << "\nPlease Enter Many Days Of Vacation : ";
-	short ManyDays = 0;
-	std::cin >> ManyDays;
-	Peroid.Date2 = pmt::VacationReturnDate(ManyDays, Peroid.Date1);
-	printf("\nThe Return Date Is : %d/%d/%d", Peroid.Date2.Day, Peroid.Date2.month, Peroid.Date2.year);
-
+	sPeriod Period,Period2;
+	std::cout << "\nEnter Start Date : \n";
+	Period.StartDate = ReadDate();
+	std::cout << "\nEnter End Date : \n";
+	Period.EndDate = ReadDate();
+	std::cout << "\nPlease Enter Date 2 : \n";
+	std::cout << "\nPlease Enter Start Date 2 : \n";
+	Period2.StartDate = ReadDate();
+	std::cout << "\nPlease Enter End Date 2 : \n";
+	Period2.EndDate = ReadDate();
+	if (chmt::CheckIsOverlapPeriod(Period, Period2))
+		std::cout << "\nThe Two Periods Overlap\n";
+	else
+		std::cout << "\nThe Two Periods Do Not Overlap\n";
+    
 }

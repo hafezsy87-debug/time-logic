@@ -12,9 +12,14 @@ struct sDate
 };
 struct sPeriod
 {
-	sDate Date1,
-		Date2;
+	sDate StartDate,
+		EndDate;
 };
+
+enum eCompareDate {
+	LESS = -1, EQUALS = 0, GREATER = 1
+};
+
 namespace coreTime
 {
 	bool CheckIsLeapYear(short Year)
@@ -228,6 +233,10 @@ namespace chmt
 			&& Date1.month == Date2.month
 			&& Date1.Day == Date2.Day);
 	}
+	bool CheckIsDate1GreaterDate2(sDate Date1, sDate Date2)
+	{
+		return !(CheckIsDate1LessDate2(Date1, Date2) || CheckIsDate1EqualsDate2(Date1, Date2));
+	}
 	bool CheckIsLastMonthInYear(short month)
 	{
 		return month == 12;
@@ -244,6 +253,20 @@ namespace chmt
 	bool CheckIsBusinessDay(sDate Date, char WE1 = 5, char WE2 = 6)
 	{
 		return !CheckIsWeekEnd(Date, WE1, WE2);
+	}
+	eCompareDate CompareDate(sDate Date1, sDate Date2)
+	{
+
+		if (CheckIsDate1LessDate2(Date1, Date2))
+			return eCompareDate::LESS;
+		if (CheckIsDate1EqualsDate2(Date1, Date2))
+			return eCompareDate::EQUALS;
+		return  eCompareDate::GREATER;
+	}
+	bool CheckIsOverlapPeriod(sPeriod P1, sPeriod P2)
+	{
+		return !(CompareDate(P1.EndDate, P2.StartDate) == eCompareDate::LESS || CompareDate(P2.EndDate, P1.StartDate) == eCompareDate::LESS);
+		//We treat the cases where overlap does not occur.
 	}
 }
 namespace camt {
@@ -438,21 +461,20 @@ namespace pmt
 	short CountVacation(sPeriod Peroid)
 	{
 		short count = 0;
-		while (chmt::CheckIsDate1LessDate2(Peroid.Date1, Peroid.Date2))
+		while (chmt::CheckIsDate1LessDate2(Peroid.StartDate, Peroid.EndDate))
 		{
-			if (chmt::CheckIsBusinessDay(Peroid.Date1))
+			if (chmt::CheckIsBusinessDay(Peroid.EndDate))
 			{
 				count++;
 			}
-			Peroid.Date1 = imt::IncreaseDateByOneDay(Peroid.Date1);
+			Peroid.StartDate = imt::IncreaseDateByOneDay(Peroid.StartDate);
 		}
 		return count;
 	}
 	sDate VacationReturnDate(short DayVacation, sDate Date)
 	{
 		short IsWeekEnd = 0;
-		while (chmt::CheckIsWeekEnd(Date))
-			Date = imt::IncreaseDateByOneDay(Date);
+	;
 		for (short count = 1;count <= DayVacation + IsWeekEnd;count++)
 		{
 			if (chmt::CheckIsWeekEnd(Date))
