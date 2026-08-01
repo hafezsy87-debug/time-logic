@@ -31,19 +31,22 @@ sDate ReadDate()
 }
 int main()
 {
-	sPeriod Period,Period2;
-	std::cout << "\nEnter Start Date : \n";
-	Period.StartDate = ReadDate();
-	std::cout << "\nEnter End Date : \n";
-	Period.EndDate = ReadDate();
-	std::cout << "\nPlease Enter Date 2 : \n";
-	std::cout << "\nPlease Enter Start Date 2 : \n";
+	sPeriod Period, Period2;
+	std::cout << "\nPlease Enter a Period 1 :\n";
+    std::cout<<"\nStart Date : ";
+    Period.StartDate = ReadDate();
+    std::cout<<"\nEnd Date : ";
+    Period.EndDate = ReadDate();
+	std::cout << "\nPlease Enter a Period 2 :\n";
+	std::cout << "\nStart Date : ";
 	Period2.StartDate = ReadDate();
-	std::cout << "\nPlease Enter End Date 2 : \n";
+	std::cout << "\nEnd Date : ";
 	Period2.EndDate = ReadDate();
-	if (chmt::CheckIsOverlapPeriod(Period, Period2))
-		std::cout << "\nThe Two Periods Overlap\n";
-	else
-		std::cout << "\nThe Two Periods Do Not Overlap\n";
-    
+ /*   if (chmt::CheckIsOverlapPeriod(Period, Period2))
+    {
+		std::cout << "\nThe two periods overlap.";
+    }
+    else
+		std::cout << "\nThe two periods do not overlap.";*/
+	printf("\nThe Count of overlap between the two periods is : %d", pmt::CountOverlapPeriod(Period, Period2));
 }

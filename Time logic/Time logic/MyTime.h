@@ -268,6 +268,10 @@ namespace chmt
 		return !(CompareDate(P1.EndDate, P2.StartDate) == eCompareDate::LESS || CompareDate(P2.EndDate, P1.StartDate) == eCompareDate::LESS);
 		//We treat the cases where overlap does not occur.
 	}
+	bool CheckIsDateWithinPeriod(sPeriod P, sDate D)
+	{
+		return !(CompareDate(P.StartDate, D) == eCompareDate::GREATER || CompareDate(P.EndDate, D) == eCompareDate::LESS);
+	}
 }
 namespace camt {
 	short CastYearToDay(short year)
@@ -486,7 +490,51 @@ namespace pmt
 			Date = imt::IncreaseDateByOneDay(Date); 
 		return Date;
 	}
-     
+	short CalculateLengthOfPeriod(sPeriod Period,bool WithLastDay=false)
+	{
+		return GetDiffrenceBetweenDate(Period.StartDate, Period.EndDate, WithLastDay);
+	}
+	short CountOverlapPeriod(sPeriod P1, sPeriod P2)
+	{
+		if (!chmt::CheckIsOverlapPeriod(P1, P2))
+			return 0;
 	
-
+		short DayOverlap = 0;
+		short lengthP1 = CalculateLengthOfPeriod(P1);
+		short lengthP2 = CalculateLengthOfPeriod(P2);
+		if (lengthP1 > lengthP2)
+			do
+			{
+				if (chmt::CheckIsDateWithinPeriod(P2, P1.StartDate))
+					DayOverlap++;
+				P1.StartDate = imt::IncreaseDateByOneDay(P1.StartDate);
+			} while (chmt::CheckIsDate1LessDate2(P1.StartDate, P1.EndDate));
+		else
+			do
+			{
+				if (chmt::CheckIsDateWithinPeriod(P2, P1.StartDate))
+					DayOverlap++;
+				P1.StartDate = imt::IncreaseDateByOneDay(P1.StartDate);
+			} while (chmt::CheckIsDate1LessDate2(P1.StartDate, P1.EndDate));
+		return DayOverlap;
+	}
+	short CountOverlapPeriodV2(sPeriod P1, sPeriod P2)
+	{
+		short count = 0;
+		if (!chmt::CheckIsOverlapPeriod(P1, P2))
+			return -1;
+		if (chmt::CompareDate(P1.StartDate, P2.StartDate) == eCompareDate::GREATER)
+		{
+			if (chmt::CompareDate(P1.EndDate, P2.EndDate) == eCompareDate::LESS)
+				count = GetDiffrenceBetweenDate(P1.StartDate, P1.EndDate);
+			else
+				count = GetDiffrenceBetweenDate(P1.StartDate, P2.EndDate);
+		}
+		else
+			if (chmt::CompareDate(P2.EndDate, P1.EndDate) == eCompareDate::LESS)
+				count = GetDiffrenceBetweenDate(P2.StartDate, P2.EndDate);
+			else
+				count = GetDiffrenceBetweenDate(P2.StartDate, P1.EndDate);
+		return (count == 0) ? ++count : count;
+	}
 }
